@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chiselcraft Civilization SMP</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel Decorative', 'serif'],
+            heading: ['Cinzel', 'serif'],
+            body: ['Crimson Pro', 'serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0f',
+            stone: '#111118',
+            slate: '#1a1a26',
+            ember: '#e8621a',
+            gold: '#d4a017',
+            rune: '#5b9cf6',
+            mist: '#a0aec0',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-white font-body overflow-x-hidden">
+
+  <!-- Particle Canvas -->
+  <canvas id="particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="logo-icon w-10 h-10 relative flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-full h-full">
+            <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#d4a017" stroke-width="1.5" class="logo-hex"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="none" stroke="#e8621a" stroke-width="1" opacity="0.6"/>
+            <text x="20" y="25" text-anchor="middle" fill="#d4a017" font-size="14" font-weight="bold" font-family="serif">⚔</text>
+          </svg>
+        </div>
+        <span class="font-display text-sm font-bold text-gold tracking-wider leading-tight hidden sm:block">CHISELCRAFT<br/><span class="text-ember text-xs tracking-widest">CIVILIZATION</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#home" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Home</a>
+        <a href="store.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Store</a>
+        <a href="leaderboards.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Leaderboards</a>
+        <a href="rules.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Rules</a>
+        <a href="#wiki" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Wiki</a>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-discord font-heading text-xs tracking-widest uppercase px-5 py-2.5 rounded transition-all">
+          Join Discord
+        </a>
+        <button onclick="copyIP()" id="copy-btn" class="btn-ip font-heading text-xs tracking-widest uppercase px-5 py-2.5 rounded transition-all">
+          Copy IP
+        </button>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden text-gold p-2" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mobile-menu px-6 pb-6">
+      <div class="flex flex-col gap-2 pt-2 border-t border-gold/20">
+        <a href="#home" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold" onclick="toggleMenu()">Home</a>
+        <a href="store.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold" onclick="toggleMenu()">Store</a>
+        <a href="leaderboards.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold" onclick="toggleMenu()">Leaderboards</a>
+        <a href="rules.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold" onclick="toggleMenu()">Rules</a>
+        <a href="#wiki" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold" onclick="toggleMenu()">Wiki</a>
+        <div class="flex gap-3 mt-3">
+          <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-discord font-heading text-xs tracking-widest uppercase px-4 py-2.5 rounded flex-1 text-center">Discord</a>
+          <button onclick="copyIP()" class="btn-ip font-heading text-xs tracking-widest uppercase px-4 py-2.5 rounded flex-1">Copy IP</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background layers -->
+    <div class="hero-bg absolute inset-0 z-0"></div>
+    <video id="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="./hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-grid absolute inset-0 z-1 opacity-20"></div>
+    <div class="hero-vignette absolute inset-0 z-2"></div>
+
+    <!-- Floating rune ornaments -->
+    <div class="rune-float rune-1 absolute text-gold/10 font-display text-8xl select-none pointer-events-none z-3">⚔</div>
+    <div class="rune-float rune-2 absolute text-ember/10 font-display text-6xl select-none pointer-events-none z-3">🏰</div>
+    <div class="rune-float rune-3 absolute text-rune/10 font-display text-7xl select-none pointer-events-none z-3">⚡</div>
+
+    <div class="relative z-10 text-center max-w-5xl mx-auto px-6 pt-24">
+      <!-- Pre-title -->
+      <div class="hero-pretitle inline-flex items-center gap-3 mb-8">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-gold/60"></div>
+        <span class="font-heading text-xs tracking-[0.4em] uppercase text-gold/80">Season One — Now Live</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-gold/60"></div>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="hero-title font-display font-black mb-6 leading-none">
+        <span class="block title-line-1">Build Kingdoms.</span>
+        <span class="block title-line-2">Rule Nations.</span>
+        <span class="block title-line-3">Create History.</span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="hero-sub font-body text-lg md:text-xl text-mist/80 max-w-2xl mx-auto mb-10 leading-relaxed italic">
+        Welcome to Chiselcraft Civilization SMP — a living Minecraft world where players create kingdoms, alliances, wars, and legendary stories.
+      </p>
+
+      <!-- Server IP Badge -->
+      <div class="hero-ip-badge inline-flex items-center gap-3 mb-10 px-6 py-3 rounded border border-gold/30 bg-gold/5 backdrop-blur-sm">
+        <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+        <span class="font-heading text-sm tracking-widest text-mist/70 uppercase">Server IP:</span>
+        <span class="font-heading text-sm tracking-wider text-gold" id="server-ip">play.chiselcraft.net</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-primary font-heading text-sm tracking-widest uppercase px-8 py-4 rounded transition-all">
+          <span class="flex items-center gap-2 justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.02.01.04.027.052a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Join Discord
+          </span>
+        </a>
+        <button onclick="copyIP()" class="btn-secondary font-heading text-sm tracking-widest uppercase px-8 py-4 rounded transition-all">
+          <span class="flex items-center gap-2 justify-center" id="hero-copy-text">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy Server IP
+          </span>
+        </button>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator mt-16 flex flex-col items-center gap-2 opacity-50">
+        <span class="font-heading text-xs tracking-widest uppercase text-mist">Scroll to Explore</span>
+        <div class="scroll-arrow w-5 h-8 border-2 border-mist/40 rounded-full flex items-start justify-center pt-1">
+          <div class="w-1 h-2 bg-mist/60 rounded-full scroll-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="relative py-32 overflow-hidden">
+    <div class="section-bg-about absolute inset-0 z-0"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <!-- Text -->
+        <div class="reveal-left">
+          <div class="section-label mb-4">
+            <span class="font-heading text-xs tracking-[0.4em] uppercase text-ember/80">About the Server</span>
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-gold">
+            A World Shaped<br/>By Players
+          </h2>
+          <div class="h-px w-16 bg-gradient-to-r from-ember to-transparent mb-8"></div>
+          <p class="font-body text-lg text-mist/80 leading-relaxed mb-6 italic">
+            In Chiselcraft SMP, the players decide what happens. Politics, diplomacy, betrayal, wars, and alliances are created by the community.
+          </p>
+          <p class="font-body text-base text-mist/60 leading-relaxed">
+            Nothing is scripted — the world evolves through your actions. Every kingdom built, every alliance forged, every war declared becomes a permanent part of the server's history. You are not just a player here. You are a legend in the making.
+          </p>
+          <div class="mt-8 flex gap-8">
+            <div class="stat-block">
+              <div class="font-display text-3xl text-gold stat-number" data-target="200">0</div>
+              <div class="font-heading text-xs tracking-widest uppercase text-mist/50 mt-1">Players</div>
+            </div>
+            <div class="stat-block">
+              <div class="font-display text-3xl text-ember stat-number" data-target="24">0</div>
+              <div class="font-heading text-xs tracking-widest uppercase text-mist/50 mt-1">Kingdoms</div>
+            </div>
+            <div class="stat-block">
+              <div class="font-display text-3xl text-rune stat-number" data-target="12">0</div>
+              <div class="font-heading text-xs tracking-widest uppercase text-mist/50 mt-1">Alliances</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Panel -->
+        <div class="reveal-right">
+          <div class="about-panel relative">
+            <div class="about-inner p-8 rounded-lg border border-gold/20 bg-slate/40 backdrop-blur-sm relative overflow-hidden">
+              <div class="corner-tl absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-gold/50 rounded-tl"></div>
+              <div class="corner-tr absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-gold/50 rounded-tr"></div>
+              <div class="corner-bl absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-gold/50 rounded-bl"></div>
+              <div class="corner-br absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-gold/50 rounded-br"></div>
+              <div class="panel-glow absolute inset-0 rounded-lg pointer-events-none"></div>
+              <div class="text-center mb-6">
+                <div class="font-display text-6xl text-gold/20 mb-2">🗺</div>
+                <h3 class="font-display text-lg text-gold tracking-widest">THE WORLD MAP</h3>
+                <div class="h-px w-12 bg-gold/30 mx-auto mt-2"></div>
+              </div>
+              <div class="space-y-4">
+                <div class="lore-entry flex items-start gap-3 p-3 rounded bg-obsidian/50 border border-white/5">
+                  <span class="text-lg mt-0.5">⚔️</span>
+                  <div>
+                    <div class="font-heading text-xs text-gold tracking-wider">THE IRON WARS</div>
+                    <div class="font-body text-xs text-mist/50 italic mt-0.5">The Northern Coalition vs The Ember Throne — Day 14</div>
+                  </div>
+                </div>
+                <div class="lore-entry flex items-start gap-3 p-3 rounded bg-obsidian/50 border border-white/5">
+                  <span class="text-lg mt-0.5">🤝</span>
+                  <div>
+                    <div class="font-heading text-xs text-rune tracking-wider">NEW ALLIANCE FORMED</div>
+                    <div class="font-body text-xs text-mist/50 italic mt-0.5">The Stonegate Pact — Three kingdoms united</div>
+                  </div>
+                </div>
+                <div class="lore-entry flex items-start gap-3 p-3 rounded bg-obsidian/50 border border-white/5">
+                  <span class="text-lg mt-0.5">👑</span>
+                  <div>
+                    <div class="font-heading text-xs text-ember tracking-wider">ROYAL DECREE</div>
+                    <div class="font-body text-xs text-mist/50 italic mt-0.5">Kingdom of Valdros claims the Eastern Badlands</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM MODS ============ -->
+  <section id="mods" class="relative py-32 overflow-hidden">
+    <div class="section-divider-top absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 reveal-up">
+        <span class="font-heading text-xs tracking-[0.4em] uppercase text-ember/80 block mb-4">Custom Content</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-gold mb-4">Forge Your Legend</h2>
+        <p class="font-body text-lg text-mist/60 max-w-xl mx-auto italic">Unique mods and mechanics built from the ground up for Chiselcraft.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="mod-card reveal-up delay-1 relative p-6 rounded-lg border border-white/10 bg-slate/30 backdrop-blur-sm overflow-hidden group cursor-default">
+          <div class="mod-card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          <div class="mod-icon text-4xl mb-4">🧝</div>
+          <h3 class="font-display text-base text-gold mb-2 tracking-wide">Unique Races</h3>
+          <p class="font-body text-sm text-mist/60 leading-relaxed">Choose from multiple playable races, each with unique passive abilities, strengths, and lore that shape your gameplay style.</p>
+          <div class="mod-border absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="mod-card reveal-up delay-2 relative p-6 rounded-lg border border-white/10 bg-slate/30 backdrop-blur-sm overflow-hidden group cursor-default">
+          <div class="mod-card-glow-ember absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          <div class="mod-icon text-4xl mb-4">📈</div>
+          <h3 class="font-display text-base text-ember mb-2 tracking-wide">Custom Progression</h3>
+          <p class="font-body text-sm text-mist/60 leading-relaxed">Level up through a fully custom progression tree. Unlock new skills, abilities, and titles as you grow your power.</p>
+          <div class="mod-border absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-ember/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="mod-card reveal-up delay-3 relative p-6 rounded-lg border border-white/10 bg-slate/30 backdrop-blur-sm overflow-hidden group cursor-default">
+          <div class="mod-card-glow-rune absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          <div class="mod-icon text-4xl mb-4">🏛</div>
+          <h3 class="font-display text-base text-rune mb-2 tracking-wide">Civilization Mechanics</h3>
+          <p class="font-body text-sm text-mist/60 leading-relaxed">True civilization gameplay with taxation, resource management, territorial control, and political systems.</p>
+          <div class="mod-border absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-rune/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="mod-card reveal-up delay-4 relative p-6 rounded-lg border border-white/10 bg-slate/30 backdrop-blur-sm overflow-hidden group cursor-default">
+          <div class="mod-card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          <div class="mod-icon text-4xl mb-4">🌿</div>
+          <h3 class="font-display text-base text-gold mb-2 tracking-wide">Expanded Survival</h3>
+          <p class="font-body text-sm text-mist/60 leading-relaxed">Enhanced survival with new biomes, mobs, crafting recipes, and a deeper world that rewards exploration.</p>
+          <div class="mod-border absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider-bottom absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+  </section>
+
+  <!-- ============ KINGDOM SYSTEM ============ -->
+  <section id="kingdoms" class="relative py-32 overflow-hidden">
+    <div class="kingdom-bg absolute inset-0 z-0"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <!-- Visual -->
+        <div class="reveal-left order-2 md:order-1">
+          <div class="kingdom-visual relative">
+            <div class="kingdom-ring-outer"></div>
+            <div class="kingdom-ring-inner"></div>
+            <div class="kingdom-center p-8 rounded-xl border border-gold/25 bg-slate/50 backdrop-blur-md relative z-10">
+              <div class="text-center mb-6">
+                <div class="font-display text-7xl mb-3" style="filter: drop-shadow(0 0 20px rgba(212,160,23,0.4))">🏰</div>
+                <h3 class="font-display text-xl text-gold">Your Kingdom Awaits</h3>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="kingdom-stat-box p-3 rounded bg-obsidian/60 border border-gold/10 text-center">
+                  <div class="font-display text-2xl text-gold">34</div>
+                  <div class="font-heading text-xs text-mist/40 tracking-wider uppercase mt-0.5">Kingdoms</div>
+                </div>
+                <div class="kingdom-stat-box p-3 rounded bg-obsidian/60 border border-ember/10 text-center">
+                  <div class="font-display text-2xl text-ember">8</div>
+                  <div class="font-heading text-xs text-mist/40 tracking-wider uppercase mt-0.5">At War</div>
+                </div>
+                <div class="kingdom-stat-box p-3 rounded bg-obsidian/60 border border-rune/10 text-center">
+                  <div class="font-display text-2xl text-rune">17</div>
+                  <div class="font-heading text-xs text-mist/40 tracking-wider uppercase mt-0.5">Alliances</div>
+                </div>
+                <div class="kingdom-stat-box p-3 rounded bg-obsidian/60 border border-gold/10 text-center">
+                  <div class="font-display text-2xl text-gold">142</div>
+                  <div class="font-heading text-xs text-mist/40 tracking-wider uppercase mt-0.5">Citizens</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal-right order-1 md:order-2">
+          <span class="font-heading text-xs tracking-[0.4em] uppercase text-ember/80 block mb-4">Kingdom System</span>
+          <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-gold">
+            Build Your Own<br/>Kingdom
+          </h2>
+          <div class="h-px w-16 bg-gradient-to-r from-ember to-transparent mb-8"></div>
+          <div class="space-y-4">
+            <div class="kingdom-feature flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-slate/20 hover:border-gold/20 transition-colors group">
+              <div class="feature-icon text-xl mt-0.5">👑</div>
+              <div>
+                <div class="font-heading text-sm text-gold tracking-wider mb-1">Create & Rule Your Kingdom</div>
+                <div class="font-body text-sm text-mist/60">Establish your domain, set laws, and build your legacy from the ground up.</div>
+              </div>
+            </div>
+            <div class="kingdom-feature flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-slate/20 hover:border-gold/20 transition-colors group">
+              <div class="feature-icon text-xl mt-0.5">👥</div>
+              <div>
+                <div class="font-heading text-sm text-gold tracking-wider mb-1">Recruit Citizens</div>
+                <div class="font-body text-sm text-mist/60">Grow your population, assign roles, and build a thriving society.</div>
+              </div>
+            </div>
+            <div class="kingdom-feature flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-slate/20 hover:border-gold/20 transition-colors group">
+              <div class="feature-icon text-xl mt-0.5">🤝</div>
+              <div>
+                <div class="font-heading text-sm text-gold tracking-wider mb-1">Form Alliances or Declare Wars</div>
+                <div class="font-body text-sm text-mist/60">Diplomacy is a weapon. Use it wisely, or raise your sword instead.</div>
+              </div>
+            </div>
+            <div class="kingdom-feature flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-slate/20 hover:border-gold/20 transition-colors group">
+              <div class="feature-icon text-xl mt-0.5">🏙</div>
+              <div>
+                <div class="font-heading text-sm text-gold tracking-wider mb-1">Build Cities & Economies</div>
+                <div class="font-body text-sm text-mist/60">Construct magnificent cities, trade routes, and a booming economy.</div>
+              </div>
+            </div>
+            <div class="kingdom-feature flex items-start gap-4 p-4 rounded-lg border border-white/5 bg-slate/20 hover:border-gold/20 transition-colors group">
+              <div class="feature-icon text-xl mt-0.5">🗺</div>
+              <div>
+                <div class="font-heading text-sm text-gold tracking-wider mb-1">Shape the Political Map</div>
+                <div class="font-body text-sm text-mist/60">Conquer territory, redraw borders, and control the fate of the world.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ YOUTUBE SMP ============ -->
+  <section id="youtube" class="relative py-32 overflow-hidden">
+    <div class="section-divider-top absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ember/30 to-transparent"></div>
+    <div class="youtube-bg absolute inset-0 z-0"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 reveal-up">
+        <span class="font-heading text-xs tracking-[0.4em] uppercase text-ember/80 block mb-4">Content Series</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-gold mb-4">A Story-Driven<br/>YouTube SMP</h2>
+        <p class="font-body text-lg text-mist/60 max-w-xl mx-auto italic">Every session is a chapter. Every player is a character. Every moment is content.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div class="yt-card reveal-up delay-1 p-6 rounded-lg border border-white/10 bg-slate/30 relative group overflow-hidden">
+          <div class="yt-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+          <div class="yt-icon text-3xl mb-4">🎬</div>
+          <h3 class="font-display text-sm text-gold mb-2">Story-Based Episodes</h3>
+          <p class="font-body text-sm text-mist/50">Each video follows the real events unfolding on the server — raw, unscripted, dramatic.</p>
+        </div>
+        <div class="yt-card reveal-up delay-2 p-6 rounded-lg border border-white/10 bg-slate/30 relative group overflow-hidden">
+          <div class="yt-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+          <div class="yt-icon text-3xl mb-4">🎥</div>
+          <h3 class="font-display text-sm text-gold mb-2">Cinematic Trailers</h3>
+          <p class="font-body text-sm text-mist/50">Epic production-quality trailers that bring the Chiselcraft world to life on screen.</p>
+        </div>
+        <div class="yt-card reveal-up delay-3 p-6 rounded-lg border border-white/10 bg-slate/30 relative group overflow-hidden">
+          <div class="yt-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+          <div class="yt-icon text-3xl mb-4">⚡</div>
+          <h3 class="font-display text-sm text-gold mb-2">Server Events</h3>
+          <p class="font-body text-sm text-mist/50">Massive server-wide events that become defining moments in Chiselcraft's history.</p>
+        </div>
+        <div class="yt-card reveal-up delay-1 p-6 rounded-lg border border-white/10 bg-slate/30 relative group overflow-hidden">
+          <div class="yt-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+          <div class="yt-icon text-3xl mb-4">📜</div>
+          <h3 class="font-display text-sm text-gold mb-2">Lore Moments</h3>
+          <p class="font-body text-sm text-mist/50">Player actions become canon lore, preserved forever in the server's chronicles.</p>
+        </div>
+        <div class="yt-card reveal-up delay-2 p-6 rounded-lg border border-white/10 bg-slate/30 relative group overflow-hidden sm:col-span-2 lg:col-span-2">
+          <div class="yt-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+          <div class="yt-icon text-3xl mb-4">🌟</div>
+          <h3 class="font-display text-sm text-gold mb-2">Players Featured in Videos</h3>
+          <p class="font-body text-sm text-mist/50">You don't just play on Chiselcraft — you star in it. Top players and key moments get spotlighted in full YouTube episodes. Your decisions could go viral.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider-bottom absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ember/30 to-transparent"></div>
+  </section>
+
+  <!-- ============ JOIN CTA ============ -->
+  <section id="join" class="relative py-40 overflow-hidden">
+    <div class="join-bg absolute inset-0 z-0"></div>
+    <div class="join-radial absolute inset-0 z-1"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal-up">
+      <div class="mb-4 flex items-center justify-center gap-3">
+        <div class="h-px w-16 bg-gradient-to-r from-transparent to-gold/60"></div>
+        <span class="font-heading text-xs tracking-[0.4em] uppercase text-gold/70">Your story starts now</span>
+        <div class="h-px w-16 bg-gradient-to-l from-transparent to-gold/60"></div>
+      </div>
+      <h2 class="font-display text-4xl md:text-6xl lg:text-7xl font-black mb-6 text-gold leading-none cta-glow">
+        Join the<br/>Civilization
+      </h2>
+      <p class="font-body text-xl text-mist/70 italic mb-12 max-w-xl mx-auto">
+        Thousands of players. One world. Infinite stories. Your kingdom awaits.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-5 justify-center mb-12">
+        <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-cta-primary font-heading text-sm tracking-widest uppercase px-10 py-5 rounded transition-all">
+          <span class="flex items-center gap-3 justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.02.01.04.027.052a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Join Discord Now
+          </span>
+        </a>
+        <button onclick="copyIP()" class="btn-cta-secondary font-heading text-sm tracking-widest uppercase px-10 py-5 rounded transition-all">
+          <span class="flex items-center gap-3 justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            play.chiselcraft.net
+          </span>
+        </button>
+      </div>
+      <div class="inline-flex items-center gap-2 opacity-50">
+        <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+        <span class="font-heading text-xs tracking-widest uppercase text-mist">Server Online — Java Edition 1.20+</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative border-t border-gold/10 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-3 gap-12 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <svg viewBox="0 0 40 40" class="w-8 h-8">
+              <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+              <text x="20" y="25" text-anchor="middle" fill="#d4a017" font-size="14" font-weight="bold" font-family="serif">⚔</text>
+            </svg>
+            <div>
+              <div class="font-display text-sm text-gold tracking-wider">CHISELCRAFT</div>
+              <div class="font-heading text-xs text-ember/70 tracking-widest uppercase">Civilization SMP</div>
+            </div>
+          </div>
+          <p class="font-body text-sm text-mist/40 italic leading-relaxed max-w-xs">A living Minecraft world where legends are born, kingdoms rise and fall, and history is written by the players.</p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="font-heading text-xs text-gold/70 tracking-widest uppercase mb-4">Navigation</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="#home" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Home</a>
+        <a href="store.html" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Store</a>
+            <a href="leaderboards.html" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Leaderboards</a>
+            <a href="rules.html" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Rules</a>
+            <a href="#wiki" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Wiki</a>
+            <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="font-heading text-xs tracking-widest uppercase text-mist/50 hover:text-gold transition-colors py-1">Discord</a>
+          </div>
+        </div>
+
+        <!-- Server Info -->
+        <div>
+          <h4 class="font-heading text-xs text-gold/70 tracking-widest uppercase mb-4">Server Info</h4>
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+              <span class="font-body text-sm text-mist/50">Status: <span class="text-emerald-400">Online</span></span>
+            </div>
+            <div class="font-body text-sm text-mist/50">IP: <span class="text-gold font-heading text-xs tracking-wider">play.chiselcraft.net</span></div>
+            <div class="font-body text-sm text-mist/50">Version: <span class="text-mist/70">Java 1.20+</span></div>
+            <div class="font-body text-sm text-mist/50">Mode: <span class="text-mist/70">Survival SMP</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gold/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-xs text-mist/25 italic">© 2025 Chiselcraft Civilization SMP. Not affiliated with Mojang or Microsoft.</p>
+        <p class="font-heading text-xs tracking-widest uppercase text-mist/20">Built with ❤ for the Community</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] font-heading text-xs tracking-widest uppercase px-6 py-3 rounded opacity-0 pointer-events-none transition-all duration-300">
+    ✓ Server IP Copied!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store — Chiselcraft Civilization SMP</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="store.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=VT323&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel Decorative', 'serif'],
+            heading: ['Cinzel', 'serif'],
+            body: ['Crimson Pro', 'serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0f',
+            stone: '#111118',
+            slate: '#1a1a26',
+            ember: '#e8621a',
+            gold: '#d4a017',
+            rune: '#5b9cf6',
+            violet: '#9b59f5',
+            mist: '#a0aec0',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    #login-section,
+    #store-content {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white font-body overflow-x-hidden">
+
+<!-- Ambient BG -->
+<div class="store-ambient fixed inset-0 pointer-events-none z-0"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <svg viewBox="0 0 40 40" class="w-9 h-9">
+        <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#d4a017" stroke-width="1.5" style="filter:drop-shadow(0 0 6px rgba(212,160,23,.4))"/>
+        <text x="20" y="25" text-anchor="middle" fill="#d4a017" font-size="14" font-weight="bold" font-family="serif">⚔</text>
+      </svg>
+      <span class="font-display text-sm font-bold text-gold tracking-wider leading-tight hidden sm:block">CHISELCRAFT<br/><span class="text-ember text-xs tracking-widest">CIVILIZATION</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-1">
+      <a href="index.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Home</a>
+      <a href="store.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-gold transition-colors">Store</a>
+      <a href="leaderboards.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Leaderboards</a>
+      <a href="rules.html" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Rules</a>
+      <a href="#" class="nav-link font-heading text-xs tracking-widest uppercase px-4 py-2 text-mist hover:text-gold transition-colors">Wiki</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3">
+      <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-discord font-heading text-xs tracking-widest uppercase px-5 py-2.5 rounded transition-all">Join Discord</a>
+      <button onclick="copyIP()" class="btn-ip font-heading text-xs tracking-widest uppercase px-5 py-2.5 rounded transition-all">Copy IP</button>
+    </div>
+
+    <button class="md:hidden text-gold p-2" onclick="toggleMenu()">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden px-6 pb-6 mobile-menu">
+    <div class="flex flex-col gap-2 pt-2 border-t border-gold/20">
+      <a href="index.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold">Home</a>
+      <a href="store.html" class="font-heading text-xs tracking-widest uppercase py-2 text-gold">Store</a>
+      <a href="leaderboards.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold">Leaderboards</a>
+      <a href="rules.html" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold">Rules</a>
+      <a href="#" class="font-heading text-xs tracking-widest uppercase py-2 text-mist hover:text-gold">Wiki</a>
+      <div class="flex gap-3 mt-3">
+        <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="btn-discord font-heading text-xs tracking-widest uppercase px-4 py-2.5 rounded flex-1 text-center">Discord</a>
+        <button onclick="copyIP()" class="btn-ip font-heading text-xs tracking-widest uppercase px-4 py-2.5 rounded flex-1">Copy IP</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ STORE HERO ============ -->
+<section class="store-hero relative pt-32 pb-16 overflow-hidden">
+  <div class="store-hero-bg absolute inset-0 z-0"></div>
+  <div class="store-hero-grid absolute inset-0 z-1 opacity-10"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+    <div class="inline-flex items-center gap-3 mb-4">
+      <div class="h-px w-12 bg-gradient-to-r from-transparent to-violet/60"></div>
+      <span class="font-heading text-xs tracking-[0.4em] uppercase text-violet/80">Official Server Store</span>
+      <div class="h-px w-12 bg-gradient-to-l from-transparent to-violet/60"></div>
+    </div>
+    <h1 class="font-display text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
+      Chiselcraft <span class="store-title-accent">Store</span>
+    </h1>
+    <p class="font-body text-lg text-mist/60 italic max-w-xl mx-auto">
+      Support the server. Enhance your journey. Every purchase helps keep the world alive.
+    </p>
+  </div>
+</section>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main class="max-w-7xl mx-auto px-6 pb-24 relative z-10">
+
+  <section id="store-disabled-notice" class="py-12">
+    <div class="max-w-2xl mx-auto rounded-xl border border-gold/40 bg-slate/60 p-8 text-center">
+      <div class="font-heading text-xs tracking-[0.35em] uppercase text-gold/80 mb-3">Store Offline</div>
+      <h2 class="font-display text-2xl text-white mb-3">Store Temporarily Closed</h2>
+      <p class="font-body text-mist/70 italic">
+        Store access is disabled until payment gateway onboarding is complete.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── LOGIN GATE ──────────────────────────────── -->
+  <div id="login-section" class="login-gate-wrap flex items-center justify-center py-12">
+    <div class="login-card relative w-full max-w-md">
+      <!-- Corner decorations -->
+      <div class="corner-tl absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-violet/50"></div>
+      <div class="corner-tr absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-violet/50"></div>
+      <div class="corner-bl absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-violet/50"></div>
+      <div class="corner-br absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-violet/50"></div>
+
+      <div class="login-card-inner p-8">
+        <div class="text-center mb-8">
+          <div class="login-icon text-5xl mb-3">🎮</div>
+          <h2 class="font-display text-xl text-violet mb-2">Enter Your Username</h2>
+          <p class="font-body text-sm text-mist/50 italic">Enter your Minecraft username to access the store.</p>
+        </div>
+
+        <div class="mb-5">
+          <label class="font-heading text-xs tracking-widest uppercase text-mist/60 block mb-2">Minecraft Username</label>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="e.g. BeyondMiner"
+            maxlength="16"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            class="login-input username-case w-full px-4 py-3 rounded text-white placeholder-mist/30 focus:outline-none"
+            onkeydown="if(event.key==='Enter') attemptLogin()"
+          />
+          <div id="login-error" class="login-error font-body text-sm text-red-400 mt-2 hidden"></div>
+        </div>
+
+        <button onclick="attemptLogin()" class="login-btn w-full font-heading text-sm tracking-widest uppercase py-3.5 rounded transition-all">
+          <span id="login-btn-text">Access Store →</span>
+        </button>
+
+        <p class="text-center font-body text-xs text-mist/30 italic mt-4">
+          Works for both Premium &amp; Cracked players. No Mojang auth required.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STORE CONTENT (hidden until login) ─────── -->
+  <div id="store-content" class="hidden">
+
+    <!-- Player Profile Banner -->
+    <div id="player-banner" class="player-banner relative mb-10 p-5 rounded-xl flex flex-col sm:flex-row items-center gap-5 overflow-hidden">
+      <div class="player-banner-glow absolute inset-0 pointer-events-none"></div>
+      <div class="avatar-wrap relative flex-shrink-0">
+        <img id="player-avatar" src="" alt="Player Avatar" class="player-avatar w-16 h-16 rounded-lg" style="image-rendering:pixelated"/>
+        <div class="avatar-glow absolute inset-0 rounded-lg pointer-events-none"></div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="font-heading text-xs tracking-widest uppercase text-mist/50">Logged in as</span>
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+        </div>
+        <div id="player-name-display" class="font-display username-case text-xl text-gold"></div>
+      </div>
+      <button onclick="logout()" class="logout-btn font-heading text-xs tracking-widest uppercase px-4 py-2 rounded transition-all flex-shrink-0">
+        Change Player
+      </button>
+    </div>
+
+    <!-- ── SECTION: PLAYER STATS ──────────────────── -->
+    <section class="mb-16">
+      <div class="section-header mb-8">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="h-px w-8 bg-violet/60"></div>
+          <span class="font-heading text-xs tracking-[0.4em] uppercase text-violet/70">Your Profile</span>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl text-white">Character Status</h2>
+      </div>
+
+      <div class="stats-card relative p-6 md:p-8 rounded-xl overflow-hidden">
+        <div class="stats-bg absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10 grid md:grid-cols-3 gap-8 items-center">
+
+          <!-- Avatar + Name -->
+          <div class="flex flex-col items-center text-center">
+            <div class="stats-avatar-wrap relative mb-4">
+              <img id="stats-avatar" src="" alt="" class="w-24 h-24 rounded-xl" style="image-rendering:pixelated"/>
+              <div class="stats-avatar-ring absolute -inset-1 rounded-xl border-2 border-violet/30"></div>
+              <div id="status-badge" class="status-badge-alive absolute -bottom-2 left-1/2 -translate-x-1/2 font-heading text-xs tracking-widest uppercase px-3 py-1 rounded-full whitespace-nowrap">Alive</div>
+            </div>
+            <div id="stats-name" class="font-display text-lg text-gold mt-3"></div>
+          </div>
+
+          <!-- Lives Bar -->
+          <div class="md:col-span-2">
+            <div class="flex items-end justify-between mb-3">
+              <div>
+                <div class="font-heading text-xs tracking-widest uppercase text-mist/50 mb-1">Life Count</div>
+                <div class="flex items-baseline gap-2">
+                  <span id="lives-count" class="font-display text-4xl text-white">10</span>
+                  <span class="font-heading text-sm text-mist/40">/ 15</span>
+                </div>
+              </div>
+              <div id="lives-warning" class="warning-badge hidden font-heading text-xs tracking-wider px-3 py-1.5 rounded">
+                ⚠ Close to Elimination
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="lives-bar-track rounded-full overflow-hidden mb-4">
+              <div id="lives-bar-fill" class="lives-bar-fill h-full rounded-full transition-all duration-700" style="width:66.6%"></div>
+            </div>
+
+            <!-- Heart icons -->
+            <div id="heart-grid" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+            <!-- Eliminated state -->
+            <div id="eliminated-msg" class="eliminated-banner hidden p-4 rounded-lg mb-4">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">💀</span>
+                <div>
+                  <div class="font-display text-sm text-red-400">Character Eliminated</div>
+                  <div class="font-body text-xs text-mist/50 italic mt-0.5">You have no lives remaining. Purchase a revival to return to the world.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3 flex-wrap">
+              <div class="stat-chip font-heading text-xs tracking-widest uppercase px-4 py-2 rounded">
+                <span class="text-mist/50">Max Lives:</span> <span class="text-gold">15</span>
+              </div>
+              <div id="stat-chip-status" class="stat-chip font-heading text-xs tracking-widest uppercase px-4 py-2 rounded">
+                <span class="text-mist/50">Status:</span> <span id="status-text" class="text-emerald-400">Alive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: BUY EXTRA LIVES ──────────────── -->
+    <section class="mb-16">
+      <div class="section-header mb-8">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="h-px w-8 bg-gold/60"></div>
+          <span class="font-heading text-xs tracking-[0.4em] uppercase text-gold/70">Lives Packages</span>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl text-white">Buy Extra Lives</h2>
+        <p class="font-body text-mist/50 italic mt-1">Players start with 10 lives. Maximum of 15 total. Cannot exceed 15.</p>
+      </div>
+
+      <!-- Max lives message -->
+      <div id="max-lives-msg" class="max-lives-banner hidden p-4 rounded-lg mb-6 text-center">
+        <span class="font-display text-sm text-gold">✦ Maximum lives reached — You are at full strength! ✦</span>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <!-- 1 Life -->
+        <div class="product-card" id="card-1life" data-product="1_life" data-lives="1" data-price="100" data-display-price="$1.00" data-label="1 Extra Life">
+          <div class="product-card-inner">
+            <div class="product-glow"></div>
+            <div class="product-icon">❤️</div>
+            <div class="font-display text-base text-white mb-1">1 Life</div>
+            <div class="product-price font-display text-2xl text-gold mb-3">$1<span class="text-base text-mist/50">.00</span></div>
+            <p class="font-body text-sm text-mist/50 italic mb-5 leading-relaxed">Add one extra life to your character. Best for topping off.</p>
+            <button class="product-btn w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Purchase
+            </button>
+            <div class="product-unavail hidden font-heading text-xs tracking-widest uppercase text-mist/30 text-center py-3">Not Available</div>
+          </div>
+        </div>
+
+        <!-- 5 Lives -->
+        <div class="product-card product-featured" id="card-5lives" data-product="5_lives" data-lives="5" data-price="399" data-display-price="$3.99" data-label="5 Extra Lives">
+          <div class="featured-badge font-heading text-xs tracking-widest uppercase">Best Value</div>
+          <div class="product-card-inner">
+            <div class="product-glow product-glow-gold"></div>
+            <div class="product-icon">💛</div>
+            <div class="font-display text-base text-white mb-1">5 Lives</div>
+            <div class="product-price font-display text-2xl text-gold mb-3">$3<span class="text-base text-mist/50">.99</span></div>
+            <p class="font-body text-sm text-mist/50 italic mb-5 leading-relaxed">Five lives for the price of four. Great value for active players.</p>
+            <button class="product-btn w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Purchase
+            </button>
+            <div class="product-unavail hidden font-heading text-xs tracking-widest uppercase text-mist/30 text-center py-3">Not Available</div>
+          </div>
+        </div>
+
+        <!-- 10 Lives -->
+        <div class="product-card" id="card-10lives" data-product="10_lives" data-lives="10" data-price="799" data-display-price="$7.99" data-label="10 Extra Lives">
+          <div class="product-card-inner">
+            <div class="product-glow"></div>
+            <div class="product-icon">💜</div>
+            <div class="font-display text-base text-white mb-1">10 Lives</div>
+            <div class="product-price font-display text-2xl text-gold mb-3">$7<span class="text-base text-mist/50">.99</span></div>
+            <p class="font-body text-sm text-mist/50 italic mb-5 leading-relaxed">Maximum lives bundle. Stock up for the long game.</p>
+            <button class="product-btn w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Purchase
+            </button>
+            <div class="product-unavail hidden font-heading text-xs tracking-widest uppercase text-mist/30 text-center py-3">Not Available</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: REVIVAL ───────────────────────── -->
+    <section class="mb-16">
+      <div class="section-header mb-8">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="h-px w-8 bg-red-500/60"></div>
+          <span class="font-heading text-xs tracking-[0.4em] uppercase text-red-400/70">Second Chance</span>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl text-white">Revive Your Character</h2>
+        <p class="font-body text-mist/50 italic mt-1">Lost all your lives? Return to the world with a fresh start.</p>
+      </div>
+
+      <div class="max-w-md">
+        <div class="product-card product-revival" id="card-revival" data-product="revival" data-lives="5" data-price="499" data-display-price="$4.99" data-label="Character Revival">
+          <div class="product-card-inner">
+            <div class="product-glow product-glow-red"></div>
+            <div class="product-icon">💀</div>
+            <div class="font-display text-base text-white mb-1">Revival</div>
+            <div class="product-price font-display text-2xl text-red-400 mb-1">$4<span class="text-base text-mist/50">.99</span></div>
+            <div class="font-heading text-xs tracking-wider text-mist/40 mb-3 uppercase">Restores 5 lives</div>
+            <p class="font-body text-sm text-mist/50 italic mb-5 leading-relaxed">
+              Return to the world with a second chance. Your legend doesn't end here.
+            </p>
+            <button class="product-btn product-btn-revival w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Revive Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: RANKS ─────────────────────────── -->
+    <section class="mb-16">
+      <div class="section-header mb-8">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="h-px w-8 bg-violet/60"></div>
+          <span class="font-heading text-xs tracking-[0.4em] uppercase text-violet/70">Server Ranks</span>
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl text-white">Choose Your Rank</h2>
+        <p class="font-body text-mist/50 italic mt-1">Cosmetic &amp; quality-of-life perks only. No pay-to-win advantages.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Gold Rank -->
+        <div class="rank-card rank-gold" data-product="rank_gold" data-price="499" data-display-price="$4.99" data-label="Gold Rank">
+          <div class="rank-card-inner">
+            <div class="rank-glow rank-glow-gold"></div>
+            <div class="rank-crown">👑</div>
+            <div class="rank-badge rank-badge-gold font-display text-lg mb-1">Gold</div>
+            <div class="rank-price font-display text-2xl text-gold mb-5">$4<span class="text-base text-mist/50">.99</span><span class="text-xs text-mist/30 font-heading ml-1 tracking-wider">/once</span></div>
+            <div class="perks-list space-y-2 mb-6">
+              <div class="perk-item"><span class="perk-icon">✦</span><span class="font-body text-sm text-mist/70">/sit command</span></div>
+              <div class="perk-item"><span class="perk-icon">✦</span><span class="font-body text-sm text-mist/70">/hat command</span></div>
+              <div class="perk-item"><span class="perk-icon">✦</span><span class="font-body text-sm text-mist/70">Colored chat</span></div>
+              <div class="perk-item"><span class="perk-icon">✦</span><span class="font-body text-sm text-mist/70">Custom join message</span></div>
+              <div class="perk-item"><span class="perk-icon">✦</span><span class="font-body text-sm text-mist/70">+1 extra home</span></div>
+            </div>
+            <button class="rank-btn rank-btn-gold w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Get Gold Rank
+            </button>
+          </div>
+        </div>
+
+        <!-- Diamond Rank -->
+        <div class="rank-card rank-diamond rank-featured" data-product="rank_diamond" data-price="999" data-display-price="$9.99" data-label="Diamond Rank">
+          <div class="rank-popular-badge font-heading text-xs tracking-widest uppercase">Most Popular</div>
+          <div class="rank-card-inner">
+            <div class="rank-glow rank-glow-diamond"></div>
+            <div class="rank-crown">💎</div>
+            <div class="rank-badge rank-badge-diamond font-display text-lg mb-1">Diamond</div>
+            <div class="rank-price font-display text-2xl text-rune mb-5">$9<span class="text-base text-mist/50">.99</span><span class="text-xs text-mist/30 font-heading ml-1 tracking-wider">/once</span></div>
+            <div class="perks-list space-y-2 mb-6">
+              <div class="perk-item"><span class="perk-icon perk-icon-diamond">✦</span><span class="font-body text-sm text-mist/70">/spit, /crawl, /lay</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-diamond">✦</span><span class="font-body text-sm text-mist/70">Custom join &amp; leave message</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-diamond">✦</span><span class="font-body text-sm text-mist/70">Custom death message</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-diamond">✦</span><span class="font-body text-sm text-mist/70">+2 extra homes</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-diamond">✦</span><span class="font-body text-sm text-mist/70">Chat gradient</span></div>
+              <div class="perk-item perk-includes-lower"><span class="font-body text-xs text-mist/40 italic">+ All Gold perks</span></div>
+            </div>
+            <button class="rank-btn rank-btn-diamond w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Get Diamond Rank
+            </button>
+          </div>
+        </div>
+
+        <!-- Netherite Rank -->
+        <div class="rank-card rank-netherite" data-product="rank_netherite" data-price="1999" data-display-price="$19.99" data-label="Netherite Rank">
+          <div class="rank-card-inner">
+            <div class="rank-glow rank-glow-netherite"></div>
+            <div class="rank-crown">🔱</div>
+            <div class="rank-badge rank-badge-netherite font-display text-lg mb-1">Netherite</div>
+            <div class="rank-price font-display text-2xl text-violet mb-5">$19<span class="text-base text-mist/50">.99</span><span class="text-xs text-mist/30 font-heading ml-1 tracking-wider">/once</span></div>
+            <div class="perks-list space-y-2 mb-6">
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">/disguise command</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">/fly at spawn</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">Particle trails</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">Custom nickname</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">Priority server join</span></div>
+              <div class="perk-item"><span class="perk-icon perk-icon-netherite">✦</span><span class="font-body text-sm text-mist/70">All custom messages</span></div>
+              <div class="perk-item perk-includes-lower"><span class="font-body text-xs text-mist/40 italic">+ All Diamond &amp; Gold perks</span></div>
+            </div>
+            <button class="rank-btn rank-btn-netherite w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all" onclick="handleBuy(this)">
+              Get Netherite Rank
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /store-content -->
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative border-t border-violet/10 bg-obsidian z-10">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 40 40" class="w-8 h-8">
+          <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+          <text x="20" y="25" text-anchor="middle" fill="#d4a017" font-size="14" font-family="serif">⚔</text>
+        </svg>
+        <span class="font-display text-sm text-gold tracking-wider">CHISELCRAFT CIVILIZATION</span>
+      </div>
+      <div class="flex flex-wrap gap-6 justify-center">
+        <a href="index.html" class="font-heading text-xs tracking-widest uppercase text-mist/40 hover:text-gold transition-colors">Home</a>
+        <a href="store.html" class="font-heading text-xs tracking-widest uppercase text-gold">Store</a>
+        <a href="leaderboards.html" class="font-heading text-xs tracking-widest uppercase text-mist/40 hover:text-gold transition-colors">Leaderboards</a>
+        <a href="rules.html" class="font-heading text-xs tracking-widest uppercase text-mist/40 hover:text-gold transition-colors">Rules</a>
+        <a href="#" class="font-heading text-xs tracking-widest uppercase text-mist/40 hover:text-gold transition-colors">Wiki</a>
+        <a href="https://discord.gg/wwVkheYPhZ" target="_blank" class="font-heading text-xs tracking-widest uppercase text-mist/40 hover:text-gold transition-colors">Discord</a>
+      </div>
+    </div>
+    <div class="border-t border-white/5 mt-8 pt-8 text-center">
+      <p class="font-body text-xs text-mist/20 italic">© 2025 Chiselcraft Civilization SMP. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<!-- Purchase Confirm Modal -->
+<div id="confirm-modal" class="modal-overlay fixed inset-0 z-[200] hidden items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+  <div class="modal-box relative w-full max-w-sm">
+    <div class="modal-corner-tl"></div>
+    <div class="modal-corner-tr"></div>
+    <div class="modal-corner-bl"></div>
+    <div class="modal-corner-br"></div>
+    <div class="modal-inner p-8">
+      <div id="modal-icon" class="text-4xl text-center mb-4">🛒</div>
+      <h3 class="font-display text-lg text-white text-center mb-2" id="modal-title">Confirm Purchase</h3>
+      <p class="font-body text-sm text-mist/60 italic text-center mb-6" id="modal-desc"></p>
+      <div class="modal-detail-box p-4 rounded-lg mb-6">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-heading text-xs tracking-widest uppercase text-mist/40">Product</span>
+          <span class="font-heading text-xs text-white" id="modal-product-name"></span>
+        </div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-heading text-xs tracking-widest uppercase text-mist/40">Player</span>
+          <span class="font-heading text-xs text-gold" id="modal-player-name"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-heading text-xs tracking-widest uppercase text-mist/40">Total</span>
+          <span class="font-display text-base text-gold" id="modal-price"></span>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="modal-cancel-btn flex-1 font-heading text-xs tracking-widest uppercase py-3 rounded transition-all">Cancel</button>
+        <button onclick="proceedToPayment()" class="modal-confirm-btn flex-1 font-heading text-xs tracking-widest uppercase py-3 rounded transition-all">Pay Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="success-modal" class="modal-overlay fixed inset-0 z-[200] hidden items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0" onclick="closeSuccessModal()"></div>
+  <div class="modal-box success-modal-box relative w-full max-w-sm">
+    <div class="modal-inner p-8 text-center">
+      <div class="success-checkmark text-5xl mb-4">✅</div>
+      <h3 class="font-display text-lg text-emerald-400 mb-2">Purchase Successful!</h3>
+      <p class="font-body text-sm text-mist/60 italic mb-6" id="success-msg"></p>
+      <button onclick="closeSuccessModal()" class="modal-confirm-btn w-full font-heading text-xs tracking-widest uppercase py-3 rounded transition-all">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 z-[300] font-heading text-xs tracking-widest uppercase px-6 py-3 rounded opacity-0 pointer-events-none transition-all duration-300"></div>
+
+<script src="chisel-api-config.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
